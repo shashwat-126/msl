@@ -1,0 +1,51 @@
+Q2 a - IMAGE UPDATE USING COMMAND LINE
+oc describe deployment nginx -n exam1
+oc set image deployment/nginx nginx=registry.lab.elarisystems.com/default/httpd -n exam1
+oc rollout status deployment/nginx -n exam1
+oc describe deployment nginx -n exam1
+curl http:// whatever
+
+# Q2 b - IMAGE UPDATE USING YAML
+//file -dep.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  namespace: exam1
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: registry.lab.elarisystems.com/default/httpd
+          ports:
+            - containerPort: 80
+
+
+
+oc set image deployment/nginx nginx=registry.lab.elarisystems.com/default/nginx -n exam1
+oc rollout status deployment/nginx -n exam1
+oc apply -f dep.yaml
+oc rollout status deployment/nginx -n exam1
+oc describe deployment nginx -n exam1
+curl http:// whatever
+
+setup
+oc get --raw /readyz   (output be ok) Go to web https://console-openshift-console.apps.lab.elarisystems.com (not confirm) login as Exam After login  
+Go to ? → Command Line Tools → Download oc for Linux for x-86 
+After download put in usn folder d unzip it then open usn folder in terminal run 
+sudo mv oc /usr/local/bin/ 
+oc version --client 
+oc login --web https://api.lab.elarisystems.com:6443 
+oc whoami 
+oc new-project exam1      
+oc project

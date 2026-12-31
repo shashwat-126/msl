@@ -1,0 +1,19 @@
+oc run nginx1 --image=registry.lab.elarisystems.com/default/nginx --restart=Never --labels=app=v1 -n exam1
+oc run nginx2 --image=registry.lab.elarisystems.com/default/nginx --restart=Never --labels=app=v1 -n exam1
+oc run nginx3 --image=registry.lab.elarisystems.com/default/nginx --restart=Never --labels=app=v1 -n exam1
+oc get pods --show-labels -n exam1
+oc get pods -l app=v2 -n exam1
+oc label pods nginx1 nginx2 nginx3 app- -n exam1
+oc get pods --show-labels -n exam1
+oc delete pods nginx1 nginx2 nginx3 -n exam1
+
+setup
+oc get --raw /readyz   (output be ok) Go to web https://console-openshift-console.apps.lab.elarisystems.com (not confirm) login as Exam After login  
+Go to ? → Command Line Tools → Download oc for Linux for x-86 
+After download put in usn folder d unzip it then open usn folder in terminal run 
+sudo mv oc /usr/local/bin/ 
+oc version --client 
+oc login --web https://api.lab.elarisystems.com:6443 
+oc whoami 
+oc new-project exam1      
+oc project

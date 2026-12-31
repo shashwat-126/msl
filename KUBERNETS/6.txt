@@ -1,0 +1,46 @@
+//file - testpod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: testpod
+  namespace: exam1
+spec:
+  containers:
+    - name: ubuntu
+      image: registry.lab.elarisystems.com/default/ubuntu
+      command:
+        - /bin/bash
+        - -c
+        - while true; do echo Ubuntu; sleep 5; done
+
+    - name: httpd
+      image: registry.lab.elarisystems.com/default/httpd
+      ports:
+        - containerPort: 80
+
+
+oc apply -f testpod.yaml
+oc get pods -n exam1
+oc wait --for=condition=Ready pod/testpod --timeout=180s -n exam1
+oc exec -it testpod -c ubuntu -n exam1 -- /bin/bash
+# COMMANDS INSIDE UBUNTU CONTAINER:
+apt update
+apt install -y curl
+curl localhost:80
+# Exit
+exit
+
+# Display Ubuntu container logs
+oc logs testpod -c ubuntu -n exam1
+oc delete pod testpod -n exam1
+
+setup
+oc get --raw /readyz   (output be ok) Go to web https://console-openshift-console.apps.lab.elarisystems.com (not confirm) login as Exam After login  
+Go to ? → Command Line Tools → Download oc for Linux for x-86 
+After download put in usn folder d unzip it then open usn folder in terminal run 
+sudo mv oc /usr/local/bin/ 
+oc version --client 
+oc login --web https://api.lab.elarisystems.com:6443 
+oc whoami 
+oc new-project exam1      
+oc project
