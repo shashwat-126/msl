@@ -1,0 +1,12 @@
+sudo /opt/lampp/lampp version
+sudo /opt/lampp/lampp start
+sudo /opt/lampp/lampp startmysql
+sudo /opt/lampp/lampp status
+sudo /opt/lampp/bin/mysql -u root
+
+
+open MsLab_Demo1 in terminal d run
+java -version
+javac -version
+mvn -version
+mvn spring-boot:run
